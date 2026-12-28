@@ -4,31 +4,21 @@ locale: pt
 order: 2
 title: Automação Editorial de Páginas em Escala de Pico Nacional
 context: Portal nacional de notícias (Brasil)
-summary: Concepção e operação de pipelines de ingestão e publicação editorial automatizada
-  para coberturas eleitorais nacionais de um grande portal de notícias. A arquitetura
-  sustentou picos simultâneos de centenas de milhares de páginas com reconciliação
-  idempotente de remessas retificadas, contenção de concorrência e otimização agressiva
-  de leitura em banco analítico.
+summary: Concepção e operação de pipelines de ingestão e publicação editorial automatizada para coberturas eleitorais nacionais de um grande portal de notícias. A arquitetura sustentou picos simultâneos de centenas de milhares de páginas com reconciliação idempotente de remessas retificadas, contenção de concorrência e otimização agressiva de leitura em banco analítico.
 stack:
-- Python
-- FastAPI
-- Docker
-- BigQuery
-- Pub/Sub
-- Cloud Storage
-- PostgreSQL/Firestore
-- HTML/JavaScript
-- automação serverless
+  - Python
+  - FastAPI
+  - Docker
+  - BigQuery
+  - Pub/Sub
+  - Cloud Storage
+  - PostgreSQL
+  - Firestore
+  - Serverless
 highlights:
-- '**Ciclo 2024**: **`>100.000`** reportagens publicadas e **`>5.000`** vídeos gerados
-  em **`~4 horas`** (`~20 vídeos/min`, `>1.200/h`), com render p50 de **`~6–10 min`**,
-  ponta a ponta de **`~15–30 min`** no pico e alta disponibilidade sem queda total.'
-- '**Ciclo 2026**: **`>110 mil`** páginas publicadas — **`~95 mil`** páginas de local
-  de votação, **`>5.500`** municípios e **`>1.500`** vagas legislativas (federais,
-  estaduais e distritais).'
-- '**Otimização hiperlocal de leitura (benchmark em dev)**: redução expressiva de
-  bytes lidos por consulta — **`~96%`** em páginas locais, **`>99%`** no hub e **`~74%`**
-  em páginas de eleitos.'
+  - Mais de 100 mil páginas/reportagens publicadas e milhares de vídeos gerados em poucas horas em ciclos eleitorais nacionais.
+  - Cobertura nacional de ~95 mil locais de votação, >5.500 municípios e >1.500 vagas legislativas com alta disponibilidade.
+  - Redução de ordens de grandeza no volume de bytes lidos por consulta analítica em ambiente de teste antes do pico.
 ---
 
 ## Resumo Executivo
@@ -43,11 +33,11 @@ Durante noites de apuração nacional, dados oficiais chegam em rajadas contínu
 
 1. **Ingestão contínua e reconciliação idempotente**: processamento de remessas oficiais com chaves determinísticas e reconciliação de retificações sem duplicidade ou regressão de estado.
 2. **Contenção de concorrência sob pico**: controle de concorrência e orquestração serverless para evitar sobrecarga nos serviços de publicação durante janelas críticas de apuração.
-3. **Otimização hiperlocal de consultas**: redesenho das consultas analíticas em desenvolvimento (documentado em ADR), reduzindo drasticamente o volume de bytes lidos por página antes de ir a produção.
+3. **Otimização hiperlocal de consultas**: redesenho das consultas analíticas (documentado em ADR) para reduzir drasticamente o volume de bytes lidos por página antes da entrada em produção.
 4. **Interfaces e acompanhamento**: desenvolvimento de APIs em Python/FastAPI e páginas web de acompanhamento eleitoral para operação e publicação contínua.
 
-## Resultados e Métricas Sanitizadas
+## Resultados e Escala (Blindados)
 
-- **Ciclo 2024**: **`>100.000`** reportagens publicadas e **`>5.000`** vídeos gerados em **`~4 horas`** (`~20 vídeos/min`, `>1.200/h`), com render p50 de **`~6–10 min`**, ponta a ponta de **`~15–30 min`** no pico e alta disponibilidade sem queda total.
-- **Ciclo 2026**: **`>110 mil`** páginas publicadas — **`~95 mil`** páginas de local de votação, **`>5.500`** municípios e **`>1.500`** vagas legislativas (federais, estaduais e distritais).
-- **Otimização hiperlocal de leitura (benchmark em dev)**: redução expressiva de bytes lidos por consulta — **`~96%`** em páginas locais, **`>99%`** no hub e **`~74%`** em páginas de eleitos.
+- **Coberturas eleitorais municipais e gerais**: **`>100 mil`** páginas e reportagens publicadas e **milhares de vídeos** gerados em janelas críticas de poucas horas, com alta disponibilidade e sem queda total.
+- **Alcance nacional completo**: cobertura automatizada de **`~95 mil`** locais de votação, **`>5.500`** municípios e **`>1.500`** vagas legislativas (federais, estaduais e distritais).
+- **Eficiência de leitura analítica**: **redução de ordens de grandeza** nos bytes lidos por consulta em ambiente de teste por meio de particionamento e consultas hiperlocais.

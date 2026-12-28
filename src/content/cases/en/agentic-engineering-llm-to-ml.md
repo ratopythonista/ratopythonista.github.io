@@ -2,46 +2,31 @@
 caseSlug: agentic-engineering-llm-to-ml
 locale: en
 order: 4
-title: Agentic Engineering (SDD, RAG, MCP) & End-to-End LLM-to-LightGBM Predictive
-  Pipeline
+title: Agentic Engineering (SDD, RAG, MCP) & End-to-End LLM-to-LightGBM Predictive Pipeline
 context: Major digital media group (Brazil)
-summary: 'Two complementary Applied AI initiatives at a major digital media group:
-  (1) organization-wide adoption of **Spec-Driven Development (SDD)**, multi-agent
-  harnesses under **Human-in-the-Loop (HITL)** governance, RAG, and MCP across engineering
-  teams; and (2) an end-to-end predictive content-classification pipeline that validated
-  the hypothesis with LLMs before migrating production inference to CPU-served LightGBM,
-  slashing latency and cost.'
+summary: 'Two complementary Applied AI initiatives at a major digital media group: (1) adoption of **Spec-Driven Development (SDD)**, multi-agent harnesses under **Human-in-the-Loop (HITL)** governance, RAG, and MCP across engineering teams; and (2) an end-to-end predictive content-classification pipeline that validated the hypothesis with LLMs before migrating inference to CPU-served LightGBM, sharply cutting latency and cost.'
 stack:
-- Python
-- LightGBM
-- XGBoost
-- scikit-learn
-- embeddings
-- Vertex AI
-- Qdrant
-- LangGraph
-- LangChain
-- MCP
-- SDD
-- multi-agent harnesses
+  - Python
+  - LightGBM
+  - XGBoost
+  - scikit-learn
+  - Embeddings
+  - Vertex AI
+  - Qdrant
+  - LangGraph
+  - LangChain
+  - MCP
+  - SDD
+  - Multi-agent harnesses
 highlights:
-- '**SDD adoption & velocity**: adopted by **`~90` engineers across `6` teams**, achieving
-  **`>2×` lead-time improvement** with reduced code-review rework across data pipelines
-  and editorial deliveries, backed by **over one hundred ADRs** and **dozens of specs**,
-  domain glossaries, and standards guides.'
-- '**Mentoring & MCP**: **`4`** engineers directly mentored in 2026 and an MCP integration
-  configured for task-management workflows.'
-- '**Predictive pipeline evaluation**: evaluated on **`~100k` records** per split
-  (validation and test) and a **`~16k/month`** real temporal holdout. LightGBM achieved
-  **ROC AUC `~0.77–0.78`** (outperforming XGBoost and Logistic Regression by up to
-  **`~3 percentage points`** in AUC/F1) with stable temporal-holdout performance.'
-- '**LLM → LightGBM (CPU) migration gains**: **`>95%` latency reduction** (`~1–5 s`
-  LLM API → **`<50 ms`** CPU) and **`>90%` inference cost reduction**.'
+  - SDD and HITL-governed multi-agent harnesses adopted across multiple engineering teams, improving delivery speed and reducing review rework.
+  - MCP integration into task-management workflows paired with direct mentoring of engineers on architecture, data, and applied AI.
+  - Migration from LLM APIs to CPU-served LightGBM sharply reducing latency (seconds to milliseconds) and inference cost after temporal holdout validation.
 ---
 
 ## Executive Summary
 
-Two complementary Applied AI initiatives at a major digital media group: (1) organization-wide adoption of **Spec-Driven Development (SDD)**, multi-agent harnesses under **Human-in-the-Loop (HITL)** governance, RAG, and MCP across engineering teams; and (2) an end-to-end predictive content-classification pipeline that validated the hypothesis with LLMs before migrating production inference to CPU-served LightGBM, slashing latency and cost.
+Two complementary Applied AI initiatives at a major digital media group: (1) adoption of **Spec-Driven Development (SDD)**, multi-agent harnesses under **Human-in-the-Loop (HITL)** governance, RAG, and MCP across engineering teams; and (2) an end-to-end predictive content-classification pipeline that validated the hypothesis with LLMs before migrating inference to CPU-served LightGBM, sharply cutting latency and cost.
 
 ## Problem & Context
 
@@ -53,9 +38,9 @@ Engineering teams needed to accelerate complex deliveries without sacrificing ar
 2. **RAG & Agentic Orchestration**: semantic retrieval and validation pipelines built with embeddings, Vertex AI, Qdrant, and LangGraph/LangChain.
 3. **LLM-to-Supervised ML Strategy**: rapid hypothesis validation with LLMs followed by disciplined offline evaluation and a real temporal holdout comparing LightGBM, XGBoost, and Logistic Regression.
 
-## Sanitized Results & Metrics
+## Results & Scale (Sanitized)
 
-- **SDD adoption & velocity**: adopted by **`~90` engineers across `6` teams**, achieving **`>2×` lead-time improvement** with reduced code-review rework across data pipelines and editorial deliveries, backed by **over one hundred ADRs** and **dozens of specs**, domain glossaries, and standards guides.
-- **Mentoring & MCP**: **`4`** engineers directly mentored in 2026 and an MCP integration configured for task-management workflows.
-- **Predictive pipeline evaluation**: evaluated on **`~100k` records** per split (validation and test) and a **`~16k/month`** real temporal holdout. LightGBM achieved **ROC AUC `~0.77–0.78`** (outperforming XGBoost and Logistic Regression by up to **`~3 percentage points`** in AUC/F1) with stable temporal-holdout performance.
-- **LLM → LightGBM (CPU) migration gains**: **`>95%` latency reduction** (`~1–5 s` LLM API → **`<50 ms`** CPU) and **`>90%` inference cost reduction**.
+- **SDD adoption & discipline**: standardized across **multiple engineering teams**, backed by an extensive library of ADRs, specs, domain glossaries, and standards guides — delivering **meaningfully faster lead times** and less code-review rework.
+- **Mentoring & MCP**: direct engineering mentoring across architecture, data, and applied AI, alongside an **MCP integration** supporting task-management workflows.
+- **Rigorous predictive evaluation**: comparative evaluation across **historical splits and a real temporal holdout**, where LightGBM outperformed competing baselines (XGBoost and Logistic Regression) with stable out-of-time behavior.
+- **LLM → LightGBM (CPU) migration**: **dramatic latency reduction** (from seconds on LLM APIs to **milliseconds on CPU**) and **substantially lower inference cost**.

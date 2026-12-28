@@ -4,44 +4,29 @@ locale: pt
 order: 4
 title: Engenharia Agêntica (SDD, RAG, MCP) e Pipeline Preditiva LLM → LightGBM
 context: Grande grupo de mídia e jornalismo digital (Brasil)
-summary: 'Combinação de duas frentes complementares em IA aplicada em um grande grupo
-  de mídia: (1) adoção organizacional de **Spec-Driven Development (SDD)**, harnesses
-  multiagentes com governança **Human-in-the-Loop (HITL)**, RAG e MCP em escala de
-  múltiplos times; e (2) construção ponta a ponta de uma pipeline preditiva de classificação
-  editorial que validou rapidamente a hipótese com LLMs e migrou a inferência em produção
-  para LightGBM em CPU, cortando drasticamente latência e custo.'
+summary: 'Combinação de duas frentes complementares em IA aplicada em um grande grupo de mídia: (1) adoção de **Spec-Driven Development (SDD)**, harnesses multiagentes com governança **Human-in-the-Loop (HITL)**, RAG e MCP em múltiplos times; e (2) construção ponta a ponta de uma pipeline preditiva de classificação editorial que validou rapidamente a hipótese com LLMs e migrou a inferência para LightGBM em CPU, reduzindo drasticamente latência e custo.'
 stack:
-- Python
-- LightGBM
-- XGBoost
-- scikit-learn
-- embeddings
-- Vertex AI
-- Qdrant
-- LangGraph
-- LangChain
-- MCP
-- SDD
-- harnesses multiagentes
+  - Python
+  - LightGBM
+  - XGBoost
+  - scikit-learn
+  - Embeddings
+  - Vertex AI
+  - Qdrant
+  - LangGraph
+  - LangChain
+  - MCP
+  - SDD
+  - Harnesses multiagentes
 highlights:
-- '**Adoção e velocidade com SDD**: adoção por **`~90` engenheiros em `6` times**,
-  entregando mais de **`2×` de ganho no lead time** com menos retrabalho em revisão
-  de código, sustentando pipelines de dados e entregas editoriais com **mais de uma
-  centena de ADRs** e **dezenas de especificações**, glossários de domínio e guias
-  de padrões.'
-- '**Mentoria e MCP**: **`4`** engenheiros mentorados diretamente em 2026 e integração
-  MCP configurada para gestão de fluxo de tarefas.'
-- '**Avaliação da pipeline preditiva**: avaliada em **`~100 mil` registros** em cada
-  split (validação e teste) e holdout temporal real de **`~16 mil` registros/mês**.
-  LightGBM obteve **ROC AUC `~0,77–0,78`** (superando XGBoost e Regressão Logística
-  em até **`~3 p.p.`** de AUC/F1) com desempenho estável no holdout temporal.'
-- '**Ganho da migração LLM → LightGBM (CPU)**: redução de **`>95%` na latência** (`~1–5
-  s` em API LLM → **`<50 ms`** em CPU) e **`>90%` no custo de inferência**.'
+  - Adoção de SDD e harnesses multiagentes sob HITL em múltiplos times, com ganho expressivo de velocidade de entrega e menos retrabalho em revisão.
+  - Integração MCP em fluxos de engenharia e mentoria direta de engenheiros em arquitetura, dados e IA aplicada.
+  - Migração de APIs de LLM para LightGBM em CPU reduzindo drasticamente latência (segundos para milissegundos) e custo de inferência após validação em holdout temporal.
 ---
 
 ## Resumo Executivo
 
-Combinação de duas frentes complementares em IA aplicada em um grande grupo de mídia: (1) adoção organizacional de **Spec-Driven Development (SDD)**, harnesses multiagentes com governança **Human-in-the-Loop (HITL)**, RAG e MCP em escala de múltiplos times; e (2) construção ponta a ponta de uma pipeline preditiva de classificação editorial que validou rapidamente a hipótese com LLMs e migrou a inferência em produção para LightGBM em CPU, cortando drasticamente latência e custo.
+Combinação de duas frentes complementares em IA aplicada em um grande grupo de mídia: (1) adoção de **Spec-Driven Development (SDD)**, harnesses multiagentes com governança **Human-in-the-Loop (HITL)**, RAG e MCP em múltiplos times; e (2) construção ponta a ponta de uma pipeline preditiva de classificação editorial que validou rapidamente a hipótese com LLMs e migrou a inferência para LightGBM em CPU, reduzindo drasticamente latência e custo.
 
 ## Problema e Contexto
 
@@ -53,9 +38,9 @@ Equipes de engenharia precisavam acelerar entregas complexas sem perder qualidad
 2. **RAG e Orquestração Agêntica**: pipelines com embeddings, Vertex AI, Qdrant e LangGraph/LangChain para recuperação semântica e validação automatizada com avaliação de qualidade.
 3. **Estratégia LLM → ML Supervisionado**: uso inicial de LLMs para validar rapidamente o problema e gerar sinais/embeddings, seguido de treinamento e avaliação rigorosa em splits históricos e holdout temporal real comparando LightGBM, XGBoost e Regressão Logística.
 
-## Resultados e Métricas Sanitizadas
+## Resultados e Escala (Blindados)
 
-- **Adoção e velocidade com SDD**: adoção por **`~90` engenheiros em `6` times**, entregando mais de **`2×` de ganho no lead time** com menos retrabalho em revisão de código, sustentando pipelines de dados e entregas editoriais com **mais de uma centena de ADRs** e **dezenas de especificações**, glossários de domínio e guias de padrões.
-- **Mentoria e MCP**: **`4`** engenheiros mentorados diretamente em 2026 e integração MCP configurada para gestão de fluxo de tarefas.
-- **Avaliação da pipeline preditiva**: avaliada em **`~100 mil` registros** em cada split (validação e teste) e holdout temporal real de **`~16 mil` registros/mês**. LightGBM obteve **ROC AUC `~0,77–0,78`** (superando XGBoost e Regressão Logística em até **`~3 p.p.`** de AUC/F1) com desempenho estável no holdout temporal.
-- **Ganho da migração LLM → LightGBM (CPU)**: redução de **`>95%` na latência** (`~1–5 s` em API LLM → **`<50 ms`** em CPU) e **`>90%` no custo de inferência**.
+- **Adoção e disciplina com SDD**: prática padronizada em **múltiplos times de engenharia**, com biblioteca ampla de ADRs, especificações, glossários de domínio e guias de padrões — gerando **ganho expressivo no tempo de entrega** e menos retrabalho em revisão de código.
+- **Mentoria e MCP**: mentoria direta de engenheiros em arquitetura, dados e IA aplicada, além de **integração MCP** configurada para fluxos de gestão de tarefas.
+- **Validação preditiva rigorosa**: avaliação comparativa em **splits históricos e holdout temporal real**, onde LightGBM superou os baselines comparados (XGBoost e Regressão Logística) com comportamento estável ao longo do tempo.
+- **Migração LLM → LightGBM (CPU)**: **redução drástica de latência** (de segundos em chamadas de LLM para **milissegundos em CPU**) e **queda substancial de custo de inferência**.

@@ -2,38 +2,23 @@
 caseSlug: cloud-video-engine-qa-tts
 locale: pt
 order: 3
-title: Motor de Renderização de Vídeo em Nuvem, Loterias/TTS e QA com ML
+title: Motor de Renderização de Vídeo em Nuvem, Automação Contínua/TTS e QA com ML
 context: Grande grupo de mídia e jornalismo digital (Brasil)
-summary: 'Evolução completa de um motor de renderização de vídeo em nuvem e de esteiras
-  contínuas com síntese de voz (TTS) para um grande grupo de mídia. A arquitetura
-  cobre todo o ciclo ponta a ponta: gatilho por dados oficiais, renderização paralela
-  em nuvem, recuperação automática de falhas via watchdog, controle de qualidade (QA)
-  inline em CPU e publicação automatizada em escala nacional.'
+summary: 'Evolução completa de um motor de renderização de vídeo em nuvem e de esteiras contínuas com síntese de voz (TTS) para um grande grupo de mídia. A arquitetura cobre todo o ciclo ponta a ponta: gatilho por dados oficiais, renderização paralela em nuvem, recuperação automática de falhas via watchdog, controle de qualidade (QA) inline em CPU e publicação automatizada em escala nacional.'
 stack:
-- Python
-- GCP (Compute Engine
-- Cloud Storage
-- Pub/Sub)
-- automação de renderização gráfica
-- Visão Computacional
-- OCR em CPU
-- APIs REST assíncronas
-- TTS
+  - Python
+  - GCP
+  - Compute Engine
+  - Cloud Storage
+  - Pub/Sub
+  - Visão Computacional
+  - OCR em CPU
+  - APIs REST assíncronas
+  - TTS
 highlights:
-- '**Conclusão no 2º turno (2026)**: **`100%`** das páginas municipais finais (`>5.500`
-  municípios) com vídeo pronto e publicado.'
-- '**Vazão e recuperação**: pico de **`~30 renders/min`** (1º turno) e **`>100 prontos/min`**
-  (`~480/h` em regime sustentado no 2º turno), com **`~98%`** de recuperação automática
-  pelo watchdog.'
-- '**QA inline em CPU**: **`~1 s/frame`** em pacote leve de **`~100 MB`**, eliminando
-  infraestrutura dedicada de fila/scheduler e reduzindo substancialmente a revisão
-  manual.'
-- '**Automação contínua (loterias)**: **`>2 anos`** em produção (`~140–150` matérias/mês;
-  **`>3.000`** acumuladas), **`~10`** modalidades automatizadas, **`100%`** das matérias
-  elegíveis publicadas em auditoria operacional amostral e **`0`** divergências frente
-  à API oficial.'
-- '**Plataforma TTS**: ordem de grandeza de **centenas de áudios/dia** (`~10–20 mil/mês`)
-  cobrindo loterias, eleições e matérias do portal.'
+  - Conclusão integral das páginas municipais finais (>5.500 municípios) com vídeo renderizado e publicado em ciclos eleitorais nacionais.
+  - Alta taxa de recuperação automática via watchdog e QA inline leve em CPU eliminando infraestrutura dedicada de fila e scheduler.
+  - Automação contínua de resultados recorrentes em produção há mais de 2 anos, sustentada por plataforma interna de TTS.
 ---
 
 ## Resumo Executivo
@@ -48,13 +33,12 @@ Gerar milhares de vídeos jornalísticos em janelas curtas (como apuração elei
 
 1. **Orquestração e renderização em nuvem**: automação de renderização gráfica em workers elásticos na GCP com pipeline idempotente e controle de concorrência em pico.
 2. **Resiliência com watchdog**: mecanismo automático de detecção e reprocessamento de jobs travados ou falhos sem intervenção manual.
-3. **Trade-off de QA inline em CPU**: substituição de pool dedicado separado, fila de QA e scheduler por validação inline leve com OCR e visão computacional em CPU (`~100 MB`), simplificando a topologia e reduzindo revisão manual.
-4. **Esteira contínua e plataforma TTS**: operação contínua de vídeos e matérias de loterias alimentada por serviço interno de síntese de voz com API REST, vozes customizadas, URLs assinadas de curta duração, retenção configurável, gestão de acesso e rateio interno.
+3. **Trade-off de QA inline em CPU**: substituição de pool dedicado separado, fila de QA e scheduler por validação inline leve com OCR e visão computacional em CPU, simplificando a topologia operacional e reduzindo revisão manual.
+4. **Esteira contínua e plataforma TTS**: operação contínua de vídeos e matérias de resultados recorrentes alimentada por serviço interno de síntese de voz com API REST, vozes customizadas, URLs assinadas de curta duração, retenção configurável, gestão de acesso e rateio interno.
 
-## Resultados e Métricas Sanitizadas
+## Resultados e Escala (Blindados)
 
-- **Conclusão no 2º turno (2026)**: **`100%`** das páginas municipais finais (`>5.500` municípios) com vídeo pronto e publicado.
-- **Vazão e recuperação**: pico de **`~30 renders/min`** (1º turno) e **`>100 prontos/min`** (`~480/h` em regime sustentado no 2º turno), com **`~98%`** de recuperação automática pelo watchdog.
-- **QA inline em CPU**: **`~1 s/frame`** em pacote leve de **`~100 MB`**, eliminando infraestrutura dedicada de fila/scheduler e reduzindo substancialmente a revisão manual.
-- **Automação contínua (loterias)**: **`>2 anos`** em produção (`~140–150` matérias/mês; **`>3.000`** acumuladas), **`~10`** modalidades automatizadas, **`100%`** das matérias elegíveis publicadas em auditoria operacional amostral e **`0`** divergências frente à API oficial.
-- **Plataforma TTS**: ordem de grandeza de **centenas de áudios/dia** (`~10–20 mil/mês`) cobrindo loterias, eleições e matérias do portal.
+- **Cobertura municipal completa**: publicação automatizada de vídeo cobrindo **integralmente os municípios finais (`>5.500`)** em ciclos eleitorais nacionais.
+- **Resiliência e simplificação arquitetural**: **alta taxa de recuperação automática** de falhas via watchdog e **QA inline em CPU**, eliminando infraestrutura separada de fila/scheduler e reduzindo substancialmente a revisão manual pré-publicação.
+- **Automação contínua em produção**: esteira de resultados recorrentes (loterias) operando de forma estável há **mais de 2 anos**, com conferência automatizada contra a fonte oficial.
+- **Plataforma interna de TTS**: serviço REST em operação atendendo múltiplas frentes editoriais (loterias, eleições e matérias do portal) com governança de acesso e rateio interno.
