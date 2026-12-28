@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'cases'>;
+  prev?: CollectionEntry<'cases'>;
+  next?: CollectionEntry<'cases'>;
+}
+
+const { locale, entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const t = COPY[locale];
+const homeHref = locale === 'en' ? '/' : '/pt/';
+const casePrefix = locale === 'en' ? '/cases' : '/pt/cases';
+const alternateHref = locale === 'en' ? `/pt/cases/${entry.data.caseSlug}/` : `/cases/${entry.data.caseSlug}/`;
+const canonicalPath = `${casePrefix}/${entry.data.caseSlug}/`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${entry.data.title} — Rodrigo Guimarães`}
+  description={entry.data.summary}
+  alternateHref={alternateHref}
+  canonicalPath={canonicalPath}
+>
+  <article class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+    <a
+      href={`${homeHref}#cases`}
+      class="inline-flex items-center gap-1.5 font-mono text-xs transition-colors hover:text-[var(--accent)]"
+      style="color: var(--fg-soft);"
+    >
+      ← {t.cases.backToAll}
+    </a>
+
+    <header class="mt-8 border-b pb-10" style="border-color: var(--border);">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="badge badge-accent">Case 0{entry.data.order}</span>
+        <span class="badge">{entry.data.context}</span>
+      </div>
+      <h1 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl sm:leading-[1.15]" style="color: var(--fg);">
+        {entry.data.title}
+      </h1>
+      <div class="mt-6 flex flex-wrap gap-1.5">
+        {entry.data.stack.map((tech) => (
+          <span class="badge">{tech}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose-case mt-4">
+      <Content />
+    </div>
+
+    <!-- Walkthrough Video Placeholder (Issue #14) -->
+    <section class="card mt-12 p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="badge">{t.cases.walkthroughLabel}</span>
+          <p class="mt-2 text-sm" style="color: var(--fg-muted);">{t.cases.walkthroughNote}</p>
+        </div>
+        <span class="font-mono text-xs" style="color: var(--fg-soft);">60–120s</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="card mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7">
+      <div>
+        <h2 class="text-lg font-semibold" style="color: var(--fg);">{t.cases.ctaTitle}</h2>
+        <p class="mt-1 text-sm" style="color: var(--fg-muted);">{t.cases.ctaBody}</p>
+      </div>
+      <a href={`${homeHref}#contact`} class="btn-primary shrink-0">{t.cases.ctaButton}</a>
+    </section>
+
+    <!-- Prev / Next -->
+    <nav class="mt-12 grid gap-4 sm:grid-cols-2">
+      {prev ? (
+        <a href={`${casePrefix}/${prev.data.caseSlug}/`} class="card card-interactive p-5">
+          <div class="font-mono text-xs" style="color: var(--fg-soft);">← {t.cases.prevLabel}</div>
+          <div class="mt-1.5 text-sm font-semibold" style="color: var(--fg);">{prev.data.title}</div>
+        </a>
+      ) : (
+        <div></div>
+      )}
+      {next && (
+        <a href={`${casePrefix}/${next.data.caseSlug}/`} class="card card-interactive p-5 sm:text-right">
+          <div class="font-mono text-xs" style="color: var(--fg-soft);">{t.cases.nextLabel} →</div>
+          <div class="mt-1.5 text-sm font-semibold" style="color: var(--fg);">{next.data.title}</div>
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import CaseDetailPage from '../../components/CaseDetailPage.astro';
+
+export async function getStaticPaths() {
+  const cases = (await getCollection('cases', ({ data }) => data.locale === 'en')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return cases.map((entry, idx) => ({
+    params: { slug: entry.data.caseSlug },
+    props: {
+      entry,
+      prev: idx > 0 ? cases[idx - 1] : undefined,
+      next: idx < cases.length - 1 ? cases[idx + 1] : undefined,
+    },
+  }));
+}
+
+---
+
+<CaseDetailPage locale="en" {...Astro.props} />

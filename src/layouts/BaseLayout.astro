@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import { COPY, PROFILE, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  alternateHref: string;
+  canonicalPath?: string;
+}
+
+const {
+  locale,
+  title = COPY[locale].metaTitle,
+  description = COPY[locale].metaDescription,
+  alternateHref,
+  canonicalPath = locale === 'en' ? '/' : '/pt/',
+} = Astro.props;
+
+const t = COPY[locale];
+const homeHref = locale === 'en' ? '/' : '/pt/';
+const canonicalUrl = new URL(canonicalPath, PROFILE.siteUrl).href;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale === 'en' ? 'pt-BR' : 'en'} href={new URL(alternateHref, PROFILE.siteUrl).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'pt_BR'} />
+
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <header
+      class="sticky top-0 z-50 border-b backdrop-blur-md"
+      style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 82%, transparent);"
+    >
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href={homeHref} class="flex items-center gap-2.5 text-sm font-semibold tracking-tight" style="color: var(--fg);">
+          <span
+            class="flex h-7 w-7 items-center justify-center rounded-md font-mono text-xs font-bold"
+            style="background-color: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);"
+          >
+            RG
+          </span>
+          <span class="hidden sm:inline">{PROFILE.name}</span>
+        </a>
+
+        <nav class="hidden items-center gap-6 text-sm md:flex" style="color: var(--fg-muted);">
+          <a href={`${homeHref}#services`} class="transition-colors hover:text-[var(--accent)]">{t.nav.services}</a>
+          <a href={`${homeHref}#cases`} class="transition-colors hover:text-[var(--accent)]">{t.nav.cases}</a>
+          <a href={`${homeHref}#projects`} class="transition-colors hover:text-[var(--accent)]">{t.nav.projects}</a>
+          <a href={`${homeHref}#contact`} class="transition-colors hover:text-[var(--accent)]">{t.nav.contact}</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href={alternateHref}
+            aria-label={t.nav.switchAria}
+            class="inline-flex h-8 items-center justify-center rounded-md border px-2.5 font-mono text-xs font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            style="border-color: var(--border-strong); color: var(--fg-muted); background-color: var(--bg-elevated);"
+          >
+            {t.nav.switchLabel}
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={t.nav.themeAria}
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            style="border-color: var(--border-strong); color: var(--fg-muted); background-color: var(--bg-elevated);"
+          >
+            <svg class="theme-icon-sun hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon-moon hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t py-10" style="border-color: var(--border);">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs sm:flex-row sm:items-center sm:px-8" style="color: var(--fg-soft);">
+        <p>© {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}</p>
+        <div class="flex items-center gap-4 font-mono">
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">GitHub</a>
+          <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">LinkedIn</a>
+          <a href={alternateHref} class="transition-colors hover:text-[var(--accent)]">{t.nav.switchLabel}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        const sun = btn?.querySelector('.theme-icon-sun');
+        const moon = btn?.querySelector('.theme-icon-moon');
+        const sync = (theme) => {
+          document.documentElement.setAttribute('data-theme', theme);
+          if (sun && moon) {
+            sun.classList.toggle('hidden', theme !== 'dark');
+            moon.classList.toggle('hidden', theme !== 'light');
+          }
+        };
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        sync(current);
+        btn?.addEventListener('click', () => {
+          const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme', next);
+          sync(next);
+        });
+      })();
+    </script>
+  </body>
+</html>

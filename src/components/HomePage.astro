@@ -1,0 +1,307 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, FORMSPREE_ENDPOINT, PROFILE, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { locale, cases } = Astro.props;
+const t = COPY[locale];
+const alternateHref = locale === 'en' ? '/pt/' : '/';
+const casePrefix = locale === 'en' ? '/cases' : '/pt/cases';
+const isConfigured = !FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID');
+---
+
+<BaseLayout locale={locale} alternateHref={alternateHref} canonicalPath={locale === 'en' ? '/' : '/pt/'}>
+  <!-- Hero -->
+  <section class="bg-grid relative border-b" style="border-color: var(--border);">
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);"
+    ></div>
+    <div class="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="max-w-3xl">
+        <span class="badge badge-accent mb-6">{t.hero.badge}</span>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.12]" style="color: var(--fg);">
+          {t.hero.title}
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg" style="color: var(--fg-muted);">
+          {t.hero.subtitle}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contact" class="btn-primary">{t.hero.primaryCta}</a>
+          <a href="#cases" class="btn-secondary">{t.hero.secondaryCta}</a>
+        </div>
+      </div>
+
+      <div class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {t.hero.stats.map((s) => (
+          <div class="card p-5">
+            <div class="font-mono text-2xl font-semibold tracking-tight sm:text-3xl" style="color: var(--accent);">
+              {s.value}
+            </div>
+            <div class="mt-1.5 text-xs leading-snug sm:text-sm" style="color: var(--fg-soft);">
+              {s.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-20 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-wider" style="color: var(--accent);">{t.services.eyebrow}</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--fg);">{t.services.title}</h2>
+      <p class="mt-3 text-sm leading-relaxed sm:text-base" style="color: var(--fg-muted);">{t.services.subtitle}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {t.services.items.map((item, idx) => (
+        <article class="card p-6 sm:p-7">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight" style="color: var(--fg);">{item.title}</h3>
+            <span class="font-mono text-xs" style="color: var(--fg-soft);">0{idx + 1}</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed" style="color: var(--fg-muted);">{item.description}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {item.deliverables.map((d) => (
+              <span class="badge">{d}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sanitized Case Studies -->
+  <section id="cases" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-24 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-wider" style="color: var(--accent);">{t.cases.eyebrow}</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--fg);">{t.cases.title}</h2>
+      <p class="mt-3 text-sm leading-relaxed sm:text-base" style="color: var(--fg-muted);">{t.cases.subtitle}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {cases.map((entry, idx) => (
+        <a
+          href={`${casePrefix}/${entry.data.caseSlug}/`}
+          class:list={[
+            'card card-interactive group flex flex-col justify-between p-6 sm:p-7',
+            idx === 0 ? 'md:col-span-2' : '',
+          ]}
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="badge badge-accent">Case 0{entry.data.order}</span>
+              <span class="font-mono text-xs" style="color: var(--fg-soft);">{entry.data.context}</span>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold tracking-tight transition-colors group-hover:text-[var(--accent)]" style="color: var(--fg);">
+              {entry.data.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--fg-muted);">
+              {entry.data.summary}
+            </p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {entry.data.stack.slice(0, 6).map((tech) => (
+                <span class="badge">{tech}</span>
+              ))}
+            </div>
+          </div>
+          <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium" style="color: var(--accent);">
+            <span>{t.cases.readMore}</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Open-Source Showcase -->
+  <section id="projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-24 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-wider" style="color: var(--accent);">{t.projects.eyebrow}</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--fg);">{t.projects.title}</h2>
+      <p class="mt-3 text-sm leading-relaxed sm:text-base" style="color: var(--fg-muted);">{t.projects.subtitle}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {t.projects.items.map((proj) => (
+        <a
+          href={proj.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card card-interactive group flex flex-col justify-between p-6 sm:p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-mono text-lg font-semibold transition-colors group-hover:text-[var(--accent)]" style="color: var(--fg);">
+                {proj.name}
+              </h3>
+              <span class="font-mono text-xs" style="color: var(--fg-soft);">{proj.year}</span>
+            </div>
+            <p class="mt-1 text-sm font-medium" style="color: var(--accent);">{proj.tagline}</p>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--fg-muted);">{proj.description}</p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {proj.tags.map((tag) => (
+                <span class="badge">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div class="mt-6 flex items-center justify-between border-t pt-4 text-xs" style="border-color: var(--border);">
+            <span class="font-mono" style="color: var(--fg-soft);">{proj.highlight}</span>
+            <span class="font-medium" style="color: var(--accent);">{t.projects.viewRepo} ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8">
+      <p class="mb-3 font-mono text-xs uppercase tracking-wider" style="color: var(--fg-soft);">{t.projects.comingSoonTitle}</p>
+      <div class="grid gap-4 md:grid-cols-2">
+        {t.projects.comingSoon.map((proj) => (
+          <div class="card p-5" style="opacity: 0.88;">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-sm font-semibold" style="color: var(--fg);">{proj.name}</span>
+              <span class="badge">{t.projects.comingSoonBadge}</span>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed sm:text-sm" style="color: var(--fg-muted);">{proj.tagline}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-24 sm:px-8">
+    <div class="card grid gap-10 p-7 sm:p-10 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider" style="color: var(--accent);">{t.contact.eyebrow}</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--fg);">{t.contact.title}</h2>
+        <p class="mt-4 text-sm leading-relaxed" style="color: var(--fg-muted);">{t.contact.subtitle}</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            {t.contact.linkedinBtn} ↗
+          </a>
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            {t.contact.githubBtn} ↗
+          </a>
+        </div>
+      </div>
+
+      <form
+        id="contact-form"
+        action={FORMSPREE_ENDPOINT}
+        method="POST"
+        data-configured={isConfigured ? 'true' : 'false'}
+        data-sending={t.contact.form.sending}
+        data-success={t.contact.form.success}
+        data-error={t.contact.form.error}
+        data-unconfigured={t.contact.form.unconfigured}
+        data-submit={t.contact.form.submit}
+        class="flex flex-col gap-4 lg:col-span-3"
+      >
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1.5 text-sm">
+            <span class="font-medium" style="color: var(--fg);">{t.contact.form.nameLabel}</span>
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder={t.contact.form.namePlaceholder}
+              class="rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--accent)]"
+              style="border-color: var(--border-strong); background-color: var(--bg); color: var(--fg);"
+            />
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm">
+            <span class="font-medium" style="color: var(--fg);">{t.contact.form.emailLabel}</span>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder={t.contact.form.emailPlaceholder}
+              class="rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--accent)]"
+              style="border-color: var(--border-strong); background-color: var(--bg); color: var(--fg);"
+            />
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5 text-sm">
+          <span class="font-medium" style="color: var(--fg);">{t.contact.form.topicLabel}</span>
+          <select
+            name="topic"
+            class="rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--accent)]"
+            style="border-color: var(--border-strong); background-color: var(--bg); color: var(--fg);"
+          >
+            {t.contact.form.topicOptions.map((opt) => (
+              <option value={opt}>{opt}</option>
+            ))}
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm">
+          <span class="font-medium" style="color: var(--fg);">{t.contact.form.messageLabel}</span>
+          <textarea
+            name="message"
+            rows="4"
+            required
+            placeholder={t.contact.form.messagePlaceholder}
+            class="rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--accent)]"
+            style="border-color: var(--border-strong); background-color: var(--bg); color: var(--fg);"
+          ></textarea>
+        </label>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button type="submit" class="btn-primary cursor-pointer">{t.contact.form.submit}</button>
+          <p id="form-status" class="text-xs leading-snug" style="color: var(--fg-soft);" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const btn = form?.querySelector('button[type="submit"]');
+      if (!form || !status || !btn) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.dataset.configured !== 'true') {
+          status.textContent = form.dataset.unconfigured || '';
+          status.style.color = 'var(--accent)';
+          return;
+        }
+        btn.setAttribute('disabled', 'true');
+        btn.textContent = form.dataset.sending || '...';
+        status.textContent = '';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          if (res.ok) {
+            form.reset();
+            status.textContent = form.dataset.success || '';
+            status.style.color = 'var(--accent)';
+          } else {
+            status.textContent = form.dataset.error || '';
+            status.style.color = '#f87171';
+          }
+        } catch {
+          status.textContent = form.dataset.error || '';
+          status.style.color = '#f87171';
+        } finally {
+          btn.removeAttribute('disabled');
+          btn.textContent = form.dataset.submit || '';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
