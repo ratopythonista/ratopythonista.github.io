@@ -1,7 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { COPY, type Locale } from '../data/site';
+import { COPY, NAV_ROUTES, type Locale } from '../data/site';
 
 interface Props {
   locale: Locale;
@@ -13,81 +13,89 @@ interface Props {
 const { locale, entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const t = COPY[locale];
-const homeHref = locale === 'en' ? '/' : '/pt/';
-const casePrefix = locale === 'en' ? '/cases' : '/pt/cases';
-const alternateHref = locale === 'en' ? `/pt/cases/${entry.data.caseSlug}/` : `/cases/${entry.data.caseSlug}/`;
-const canonicalPath = `${casePrefix}/${entry.data.caseSlug}/`;
+const routes = NAV_ROUTES[locale];
+const otherRoutes = NAV_ROUTES[locale === 'en' ? 'pt' : 'en'];
+const alternateHref = `${otherRoutes.cases}${entry.data.caseSlug}/`;
+const canonicalPath = `${routes.cases}${entry.data.caseSlug}/`;
 ---
 
 <BaseLayout
   locale={locale}
+  activeSection="cases"
   title={`${entry.data.title} — Rodrigo Guimarães`}
   description={entry.data.summary}
   alternateHref={alternateHref}
   canonicalPath={canonicalPath}
 >
-  <article class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+  <article>
     <a
-      href={`${homeHref}#cases`}
+      href={routes.cases}
       class="inline-flex items-center gap-1.5 font-mono text-xs transition-colors hover:text-[var(--accent)]"
       style="color: var(--fg-soft);"
     >
       ← {t.cases.backToAll}
     </a>
 
-    <header class="mt-8 border-b pb-10" style="border-color: var(--border);">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="badge badge-accent">Case 0{entry.data.order}</span>
-        <span class="badge">{entry.data.context}</span>
+    <header class="mt-8 border-b pb-8" style="border-color: var(--border);">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
+        <span style="color: var(--accent);">CASE 0{entry.data.order}</span>
+        <span style="color: var(--border-strong);">/</span>
+        <span style="color: var(--fg-soft);">{entry.data.context}</span>
       </div>
-      <h1 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl sm:leading-[1.15]" style="color: var(--fg);">
+      <h1
+        class="mt-4 max-w-[24ch] font-serif text-[2.1rem] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[2.75rem]"
+        style="color: var(--fg);"
+      >
         {entry.data.title}
       </h1>
-      <div class="mt-6 flex flex-wrap gap-1.5">
-        {entry.data.stack.map((tech) => (
-          <span class="badge">{tech}</span>
-        ))}
-      </div>
+      <p class="mt-5 font-mono text-xs leading-relaxed" style="color: var(--fg-soft);">
+        <span class="uppercase tracking-wider" style="color: var(--fg-muted);">{t.cases.stackLabel}:</span>{' '}
+        {entry.data.stack.join(' · ')}
+      </p>
     </header>
 
-    <div class="prose-case mt-4">
+    <div class="prose-monograph mt-2">
       <Content />
     </div>
 
-    <!-- Walkthrough Video Placeholder (Issue #14) -->
-    <section class="card mt-12 p-6 sm:p-7">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- Reserved slot for Technical Walkthrough video (Issue #14) -->
+    <section class="mt-12 border-y py-6" style="border-color: var(--border);">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <span class="badge">{t.cases.walkthroughLabel}</span>
-          <p class="mt-2 text-sm" style="color: var(--fg-muted);">{t.cases.walkthroughNote}</p>
+          <p class="eyebrow">{t.cases.walkthroughLabel}</p>
+          <p class="mt-1.5 text-sm" style="color: var(--fg-muted);">{t.cases.walkthroughNote}</p>
         </div>
         <span class="font-mono text-xs" style="color: var(--fg-soft);">60–120s</span>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="card mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7">
+    <!-- Editorial CTA -->
+    <section class="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <h2 class="text-lg font-semibold" style="color: var(--fg);">{t.cases.ctaTitle}</h2>
+        <h2 class="font-serif text-xl font-medium" style="color: var(--fg);">{t.cases.ctaTitle}</h2>
         <p class="mt-1 text-sm" style="color: var(--fg-muted);">{t.cases.ctaBody}</p>
       </div>
-      <a href={`${homeHref}#contact`} class="btn-primary shrink-0">{t.cases.ctaButton}</a>
+      <a href={routes.contact} class="btn-solid shrink-0">{t.cases.ctaButton} →</a>
     </section>
 
     <!-- Prev / Next -->
-    <nav class="mt-12 grid gap-4 sm:grid-cols-2">
+    <nav class="mt-14 grid gap-6 border-t pt-8 sm:grid-cols-2" style="border-color: var(--border);">
       {prev ? (
-        <a href={`${casePrefix}/${prev.data.caseSlug}/`} class="card card-interactive p-5">
-          <div class="font-mono text-xs" style="color: var(--fg-soft);">← {t.cases.prevLabel}</div>
-          <div class="mt-1.5 text-sm font-semibold" style="color: var(--fg);">{prev.data.title}</div>
+        <a href={`${routes.cases}${prev.data.caseSlug}/`} class="group block">
+          <div class="eyebrow">← {t.cases.prevLabel}</div>
+          <div class="mt-1.5 font-serif text-lg font-medium transition-colors group-hover:text-[var(--accent)]" style="color: var(--fg);">
+            {prev.data.title}
+          </div>
         </a>
       ) : (
         <div></div>
       )}
       {next && (
-        <a href={`${casePrefix}/${next.data.caseSlug}/`} class="card card-interactive p-5 sm:text-right">
-          <div class="font-mono text-xs" style="color: var(--fg-soft);">{t.cases.nextLabel} →</div>
-          <div class="mt-1.5 text-sm font-semibold" style="color: var(--fg);">{next.data.title}</div>
+        <a href={`${routes.cases}${next.data.caseSlug}/`} class="group block sm:text-right">
+          <div class="eyebrow">{t.cases.nextLabel} →</div>
+          <div class="mt-1.5 font-serif text-lg font-medium transition-colors group-hover:text-[var(--accent)]" style="color: var(--fg);">
+            {next.data.title}
+          </div>
         </a>
       )}
     </nav>

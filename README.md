@@ -1,13 +1,17 @@
 # Rodrigo Guimarães — Public Portfolio
 
-Bilingual (EN/PT) static portfolio built with **Astro** and **Tailwind CSS**, deployed automatically to **GitHub Pages** (`https://ratopythonista.github.io`).
+Bilingual (EN/PT) Swiss-editorial static portfolio built with **Astro** and **Tailwind CSS**, featuring a fixed sidebar navigation and focused, short pages instead of an endless scroll. Deployed automatically to **GitHub Pages** (`https://ratopythonista.github.io`).
 
-## Structure
+## Routes
 
-- `/` — English landing page (default)
-- `/pt/` — Portuguese landing page
-- `/cases/<slug>/` — Sanitized architecture case studies (EN)
-- `/pt/cases/<slug>/` — Sanitized architecture case studies (PT)
+| Section | English (default) | Portuguese |
+|---|---|---|
+| Overview | `/` | `/pt/` |
+| Case Studies | `/cases/` | `/pt/cases/` |
+| Case Detail | `/cases/<slug>/` | `/pt/cases/<slug>/` |
+| Open Source | `/projects/` | `/pt/projects/` |
+| Services | `/services/` | `/pt/services/` |
+| Contact | `/contact/` | `/pt/contact/` |
 
 ## Local development
 
@@ -18,9 +22,9 @@ npm run build
 npm run preview
 ```
 
-## Contact form (Formspree)
+## Contact form
 
-Update `FORMSPREE_ENDPOINT` in `src/data/site.ts` with your public Formspree form endpoint (`https://formspree.io/f/<id>`). No secret keys are required in the repository.
+Connected directly to Formspree (`FORMSPREE_ENDPOINT` in `src/data/site.ts`).
 
 ## Content hygiene
 

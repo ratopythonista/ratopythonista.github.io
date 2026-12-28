@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import CasesIndexPage from '../../components/CasesIndexPage.astro';
+
+const cases = (await getCollection('cases', ({ data }) => data.locale === 'en')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<CasesIndexPage locale="en" cases={cases} />

@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COPY, NAV_ROUTES, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { locale, cases } = Astro.props;
+const t = COPY[locale];
+const routes = NAV_ROUTES[locale];
+const otherRoutes = NAV_ROUTES[locale === 'en' ? 'pt' : 'en'];
+const casePrefix = routes.cases;
+---
+
+<BaseLayout
+  locale={locale}
+  activeSection="overview"
+  alternateHref={otherRoutes.overview}
+  canonicalPath={routes.overview}
+>
+  <section>
+    <p class="eyebrow eyebrow-accent">{t.overview.eyebrow}</p>
+    <h1
+      class="mt-4 max-w-[18ch] font-serif text-[2.35rem] font-medium leading-[1.08] tracking-[-0.025em] sm:text-[3.35rem]"
+      style="color: var(--fg);"
+    >
+      {t.overview.title}
+    </h1>
+    <p class="mt-6 max-w-[60ch] text-[1.02rem] leading-[1.68]" style="color: var(--fg-muted);">
+      {t.overview.lead}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={routes.cases} class="btn-solid">{t.overview.primaryCta} →</a>
+      <a href={routes.contact} class="btn-outline">{t.overview.secondaryCta}</a>
+    </div>
+  </section>
+
+  <!-- Crisp horizontal hairline metrics strip -->
+  <section
+    class="mt-14 grid grid-cols-2 gap-y-6 border-y py-7 sm:grid-cols-4"
+    style="border-color: var(--border);"
+    aria-label="Key metrics"
+  >
+    {t.overview.stats.map((stat, idx) => (
+      <div class:list={[idx > 0 ? 'sm:border-l sm:pl-6' : '']} style="border-color: var(--border);">
+        <div class="font-mono text-2xl font-medium tracking-tight sm:text-[1.75rem]" style="color: var(--fg);">
+          {stat.value}
+        </div>
+        <div class="mt-1 text-xs leading-snug" style="color: var(--fg-soft);">
+          {stat.label}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Compact numbered index of the 5 case studies -->
+  <section class="mt-12">
+    <div class="flex items-baseline justify-between gap-4 pb-3">
+      <p class="eyebrow">{t.overview.selectedLabel}</p>
+      <a
+        href={routes.cases}
+        class="font-mono text-xs underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        style="color: var(--fg-muted);"
+      >
+        {t.overview.viewAllCases} →
+      </a>
+    </div>
+
+    <div class="border-t" style="border-color: var(--border);">
+      {cases.map((entry) => (
+        <a
+          href={`${casePrefix}${entry.data.caseSlug}/`}
+          class="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-3 border-b py-4 transition-colors hover:bg-[var(--bg-hover)] sm:px-2"
+          style="border-color: var(--border);"
+        >
+          <span class="font-mono text-xs" style="color: var(--accent);">
+            0{entry.data.order}
+          </span>
+          <div class="min-w-0">
+            <span class="font-serif text-[1.12rem] font-medium leading-snug transition-colors group-hover:text-[var(--accent)]" style="color: var(--fg);">
+              {entry.data.title}
+            </span>
+            <span class="mt-0.5 block text-xs" style="color: var(--fg-soft);">
+              {entry.data.context}
+            </span>
+          </div>
+          <span class="font-mono text-xs transition-transform group-hover:translate-x-0.5" style="color: var(--fg-soft);" aria-hidden="true">
+            →
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs" style="color: var(--fg-muted);">
+      <a href={routes.projects} class="underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]">
+        03 · {t.overview.quickOpenSource} →
+      </a>
+      <a href={routes.services} class="underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]">
+        04 · {t.overview.quickServices} →
+      </a>
+    </div>
+  </section>
+</BaseLayout>
