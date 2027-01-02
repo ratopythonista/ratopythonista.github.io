@@ -145,11 +145,11 @@ export const COPY = {
           name: 'qrtruco',
           url: 'https://github.com/ratopythonista/qrtruco',
           year: '2026',
-          tagline: 'Real-Time Multiplayer Card Game',
+          tagline: 'Real-Time Multiplayer Truco in Blood',
           description:
-            'FastAPI and native ASGI WebSockets remake with a pure Manilha Fixa Truco state machine, dynamic SVG QR Code rooms, token reconnect, and heuristic bots.',
-          tags: ['FastAPI', 'WebSockets', 'Docker'],
-          highlight: 'Real-time ASGI · Docker tested',
+            'A new Blood edition of my Campus Party Brasília 2017 demo. Create a room, invite friends by QR code, or play against bots. A pure game engine keeps the Manilha Fixa rules separate from the WebSocket server.',
+          tags: ['Blood', 'WebSockets', 'SVG QR'],
+          highlight: 'Native build · No frontend build step',
         },
         {
           slug: 'classical-music-cnn',
@@ -332,11 +332,11 @@ export const COPY = {
           name: 'qrtruco',
           url: 'https://github.com/ratopythonista/qrtruco',
           year: '2026',
-          tagline: 'Jogo Multiplayer em Tempo Real',
+          tagline: 'Truco Multiplayer em Tempo Real, em Blood',
           description:
-            'Remake em FastAPI e WebSockets nativos ASGI com máquina de estados de Truco Manilha Fixa, salas via QR Code SVG dinâmico, reconexão por token e bots.',
-          tags: ['FastAPI', 'WebSockets', 'Docker'],
-          highlight: 'ASGI tempo real · Docker validado',
+            'Nova versão em Blood do jogo que apresentei na Campus Party Brasília 2017. Crie uma sala, convide amigos por QR Code ou jogue contra bots. As regras de Manilha Fixa ficam separadas do servidor WebSocket.',
+          tags: ['Blood', 'WebSockets', 'QR SVG'],
+          highlight: 'Binário nativo · Sem build de frontend',
         },
         {
           slug: 'classical-music-cnn',
